@@ -42,13 +42,13 @@ export default function Home({ onSectionChange }: HomeProps) {
             View Case Studies
           </motion.button>
           
-          <motion.button
+          <motion.a
+            href="https://drive.google.com/file/d/1lkW05paP-To8ZSPvQ465jFbSByAMME9-/view?usp=sharing"
             whileHover={{ opacity: 0.6 }}
-            onClick={() => onSectionChange('About')}
             className="text-white/30 text-xs uppercase tracking-[0.2em] font-bold transition-colors"
           >
             My Resume
-          </motion.button>
+          </motion.a>
         </div>
       </motion.div>
       

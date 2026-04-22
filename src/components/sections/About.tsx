@@ -46,14 +46,14 @@ export default function About() {
             </p>
             
             <motion.a
-              href="#"
+              href="https://drive.google.com/file/d/1lkW05paP-To8ZSPvQ465jFbSByAMME9-/view?usp=sharing"
               download
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black text-[10px] uppercase tracking-[0.3em] font-bold transition-all hover:bg-white/90"
             >
               <Download size={14} />
-              Download CV
+             Download Resume
             </motion.a>
           </div>
 
