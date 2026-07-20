@@ -1,0 +1,93 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Riki Mardiyanto - Product Designer Portfolio" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/png" href="/profil-pic.png" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<!-- Google Fonts: DM Sans -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet" />
+	</head>
+	<body class="bg-white text-neutral-900 font-sans selection:bg-[#1E104E]/10 selection:text-[#1E104E] antialiased">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	@import "tailwindcss";
+
+	@theme {
+		--font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+		--font-display: "DM Sans", sans-serif;
+		
+		/* Warna Aksen Premium Baru: Royal Deep Indigo (#1E104E) */
+		--color-accent-brand: #1E104E;
+	}
+
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+		background-color: #ffffff;
+	}
+
+	.highlight-stabilo {
+		position: relative;
+		display: inline-block;
+		z-index: 1;
+	}
+
+	.highlight-stabilo::after {
+		content: "";
+		position: absolute;
+		left: -4px;
+		right: -4px;
+		top: 65%;
+		bottom: -2%;
+		background: linear-gradient(104deg, rgba(253, 224, 71, 0.9) 0%, rgba(254, 240, 138, 0.95) 100%);
+		z-index: -1;
+		transform: rotate(-0.5deg) skewX(-3deg);
+		border-radius: 2px 4px 1px 5px;
+	}
+
+	/* Hover highlight for inline text links */
+	a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="p-4"]) {
+		position: relative;
+		text-decoration: none;
+		z-index: 1;
+	}
+
+	a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="p-4"])::after {
+		content: "";
+		position: absolute;
+		left: -2px;
+		right: -2px;
+		top: 68%;
+		bottom: -2px;
+		background: linear-gradient(104deg, rgba(253, 224, 71, 0.9) 0%, rgba(254, 240, 138, 0.95) 100%);
+		z-index: -1;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.25s ease-out;
+		border-radius: 1px 3px 1px 4px;
+	}
+
+	a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="p-4"]):hover::after {
+		transform: scaleX(1);
+	}
+</style>

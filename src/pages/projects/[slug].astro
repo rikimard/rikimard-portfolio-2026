@@ -1,0 +1,452 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('projects');
+	return entries.map(entry => ({
+		params: { slug: entry.id },
+		props: { entry }
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const project = entry.data;
+---
+
+<Layout title={`${project.title} | Case Study`} description={`Case study of ${project.title} by Riki Mardiyanto.`}>
+	<main class="min-h-screen w-full bg-white px-6 py-12 md:py-24 flex justify-center">
+		<div class="w-full max-w-[640px] flex flex-col">
+			
+			<!-- BACK TO HOME LINK -->
+			<a 
+				href="/" 
+				class="group inline-flex items-center gap-2.5 text-sm text-neutral-500 hover:text-accent-brand font-semibold transition-all duration-300 mb-12 self-start"
+			>
+				<span class="group-hover:-translate-x-1 transition-transform duration-300">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="m15 18-6-6 6-6"/>
+					</svg>
+				</span>
+				Back to Home
+			</a>
+
+			<!-- HERO / MAIN TITLE -->
+			<div class="flex flex-col">
+				<h1 class="text-3xl md:text-5xl font-display font-extrabold text-neutral-900 tracking-tight leading-tight mt-4">
+					{project.caseStudyTitle || project.title}
+				</h1>
+				{project.subtitle && (
+					<blockquote class="text-neutral-500 font-light mt-4 leading-relaxed italic border-l-2 border-neutral-300 pl-4 py-1 text-sm md:text-base">
+						{project.subtitle}
+					</blockquote>
+				)}
+			</div>
+
+			<!-- SAMPLE MOCKUP PHOTO (Rendered dynamically if present in frontmatter) -->
+			{project.mockupUrl && (
+				<div class="my-8">
+					<img 
+						src={project.mockupUrl} 
+						alt={`${project.title} Interface Mockup`} 
+						class="w-full rounded-2xl border border-neutral-200/60 shadow-sm hover:shadow-md transition-all duration-300"
+					/>
+					<p class="text-xs text-neutral-400 italic text-center mt-3">
+						{project.mockupCaption || "Figure 1: High-fidelity visual mockup showcasing the designed interface."}
+					</p>
+				</div>
+			)}
+
+			<!-- CASE STUDY DETAILS (Styled exactly like standard clean markdown typography) -->
+			<div class="flex flex-col project-content">
+				
+				<!-- Markdown Content Body -->
+				<Content />
+
+				<!-- KEY OUTCOMES / METRICS (Rendered dynamically if present in frontmatter) -->
+				{project.metrics && project.metrics.length > 0 && (
+					<section class="flex flex-col mt-10">
+						<h2 class="text-xl md:text-2xl font-display font-bold text-neutral-900 mb-3 border-b border-neutral-100 pb-2">
+							Key Outcomes &amp; Impact
+						</h2>
+						<ul class="list-disc pl-6 space-y-2.5 text-neutral-700 font-light text-sm md:text-base mt-2">
+							{project.metrics.map((metric) => (
+								<li>
+									<strong class="font-bold text-neutral-900">{metric.value}</strong> &mdash; {metric.label}
+								</li>
+							))}
+						</ul>
+					</section>
+				)}
+
+			</div>
+
+			<!-- CONTACT CALL TO ACTION -->
+			<div class="mt-16 pt-8 border-t border-neutral-100 text-center flex flex-col items-center">
+				<h3 class="text-lg font-bold text-neutral-900 tracking-tight font-display">
+					Interested in collaborating or discussing this project?
+				</h3>
+				<a 
+					href="mailto:riki.mardiyanto@example.com" 
+					class="mt-4 px-6 py-3 bg-[#1E104E] hover:bg-neutral-800 text-white font-semibold text-sm rounded-full shadow-sm hover:shadow-md transition-all duration-300"
+				>
+					Get in touch with Riki
+				</a>
+			</div>
+
+		</div>
+	</main>
+
+	<!-- PREMIUM LIGHTBOX / IMAGE MODAL -->
+	<div id="image-modal" class="image-modal-overlay" aria-hidden="true" role="dialog">
+		<button id="modal-close" class="modal-close-btn" aria-label="Close image preview">
+			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="18" y1="6" x2="6" y2="18"></line>
+				<line x1="6" y1="6" x2="18" y2="18"></line>
+			</svg>
+		</button>
+		<div class="modal-image-container">
+			<img id="modal-image" src="" alt="Preview" />
+			<p id="modal-caption" class="modal-caption-text"></p>
+		</div>
+	</div>
+
+	<script>
+		// Wrap all tables in a table-wrapper container to enable horizontal scrolling
+		document.querySelectorAll('.project-content table').forEach(table => {
+			const wrapper = document.createElement('div');
+			wrapper.className = 'table-wrapper';
+			table.parentNode?.insertBefore(wrapper, table);
+			wrapper.appendChild(table);
+		});
+
+		// Lightbox Modal Logic
+		const modal = document.getElementById('image-modal');
+		const modalImg = document.getElementById('modal-image');
+		const modalCaption = document.getElementById('modal-caption');
+		const closeBtn = document.getElementById('modal-close');
+
+		if (modal && modalImg && modalCaption) {
+			// Find all zoomable images: hero mockup image and article images
+			const articleImages = document.querySelectorAll('.project-content img');
+			const heroImage = document.querySelector('.my-8 img'); // Hero mockup image
+			const allImages = [...Array.from(articleImages), ...(heroImage ? [heroImage] : [])];
+
+			allImages.forEach(img => {
+				img.addEventListener('click', () => {
+					const imgSrc = img.getAttribute('src');
+					const imgAlt = img.getAttribute('alt');
+					
+					if (imgSrc) {
+						modalImg.src = imgSrc;
+						modalImg.alt = imgAlt || 'Image preview';
+						
+						// Attempt to find caption:
+						let captionText = imgAlt || '';
+						
+						// If the image is inside an Astro/Markdown optimized structure, it might have a sibling caption
+						const parent = img.parentElement;
+						if (parent) {
+							// Check if the next sibling is an italicized text/caption
+							let sibling = parent.nextElementSibling;
+							if (sibling && sibling.tagName === 'P' && (sibling.querySelector('em') || sibling.classList.contains('text-neutral-400') || sibling.textContent?.trim().startsWith('*'))) {
+								captionText = sibling.textContent?.replace(/^\*|\*$/g, '') || captionText;
+							}
+						}
+						
+						modalCaption.textContent = captionText;
+						modal.classList.add('active');
+						modal.setAttribute('aria-hidden', 'false');
+						document.body.style.overflow = 'hidden'; // Lock background scrolling
+					}
+				});
+			});
+
+			const closeModal = () => {
+				modal.classList.remove('active');
+				modal.setAttribute('aria-hidden', 'true');
+				document.body.style.overflow = ''; // Unlock background scrolling
+				
+				// Clean up src after transition to avoid flicker on next open
+				setTimeout(() => {
+					if (!modal.classList.contains('active')) {
+						modalImg.src = '';
+					}
+				}, 300);
+			};
+
+			// Close on button click
+			closeBtn?.addEventListener('click', closeModal);
+
+			// Close on clicking backdrop
+			modal.addEventListener('click', (e) => {
+				if (e.target === modal || e.target === modal.querySelector('.modal-image-container')) {
+					closeModal();
+				}
+			});
+
+			// Close on Escape key
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape' && modal.classList.contains('active')) {
+					closeModal();
+				}
+			});
+		}
+	</script>
+</Layout>
+
+<style is:global>
+	/* Style khusus untuk me-render tag HTML yang dihasilkan dari Markdown agar sesuai desain premium */
+	.project-content h2 {
+		font-family: "DM Sans", sans-serif;
+		font-weight: 700;
+		color: #171717; /* text-neutral-900 */
+		font-size: 1.25rem; /* text-xl */
+		margin-top: 2.5rem; /* mt-10 */
+		margin-bottom: 0.75rem; /* mb-3 */
+		border-bottom: 1px solid #f5f5f5; /* border-neutral-100 */
+		padding-bottom: 0.5rem; /* pb-2 */
+	}
+
+	@media (min-width: 768px) {
+		.project-content h2 {
+			font-size: 1.5rem; /* text-2xl */
+		}
+	}
+
+	.project-content p {
+		color: #404040; /* text-neutral-700 */
+		font-weight: 300; /* font-light */
+		line-height: 1.625; /* leading-relaxed */
+		font-size: 0.875rem; /* text-sm */
+		margin-bottom: 1.25rem;
+	}
+
+	@media (min-width: 768px) {
+		.project-content p {
+			font-size: 1rem; /* text-base */
+		}
+	}
+
+	.project-content strong {
+		font-weight: 700;
+		color: #171717; /* Membuat teks tebal lebih hitam pekat dan terlihat bold */
+	}
+
+	.project-content a {
+		color: #1E104E;
+		text-decoration: underline;
+		font-weight: 500;
+	}
+
+	.project-content img {
+		border-radius: 1rem;
+		border: 1px solid #e5e7eb;
+		box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+		margin: 2rem 0;
+	}
+
+	/* Interactive Zoomable Images */
+	.project-content img,
+	.my-8 img {
+		cursor: zoom-in;
+		transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease !important;
+	}
+
+	.project-content img:hover,
+	.my-8 img:hover {
+		transform: scale(1.015);
+		box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 8px 16px -6px rgba(0, 0, 0, 0.06);
+	}
+
+	/* Premium Lightbox Modal Overlays */
+	.image-modal-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(23, 23, 23, 0.7);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		z-index: 9999;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	.image-modal-overlay.active {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.modal-close-btn {
+		position: absolute;
+		top: 1.5rem;
+		right: 1.5rem;
+		background: rgba(255, 255, 255, 0.1);
+		border: 1px solid rgba(255, 255, 255, 0.15);
+		color: #ffffff;
+		border-radius: 9999px;
+		width: 48px;
+		height: 48px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+		z-index: 10000;
+	}
+
+	.modal-close-btn:hover {
+		background: rgba(255, 255, 255, 0.2);
+		transform: scale(1.05);
+	}
+
+	.modal-close-btn:active {
+		transform: scale(0.95);
+	}
+
+	.modal-image-container {
+		max-width: 90%;
+		max-height: 85%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+	}
+
+	.modal-image-container img {
+		max-width: 100%;
+		max-height: 75vh;
+		object-fit: contain;
+		border-radius: 12px;
+		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+		transform: scale(0.95);
+		transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.image-modal-overlay.active .modal-image-container img {
+		transform: scale(1);
+	}
+
+	.modal-caption-text {
+		color: rgba(255, 255, 255, 0.8);
+		font-family: "DM Sans", sans-serif;
+		font-size: 0.875rem;
+		font-weight: 300;
+		margin-top: 1.25rem;
+		text-align: center;
+		max-width: 600px;
+		line-height: 1.5;
+	}
+
+	/* Premium Table Styling */
+	.table-wrapper {
+		width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		margin: 2rem 0;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		background-color: #ffffff;
+		box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+	}
+
+	.table-wrapper table {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 0;
+		font-size: 0.875rem;
+		text-align: left;
+	}
+
+	.table-wrapper th {
+		background-color: #f9fafb; /* Light neutral gray */
+		color: #171717; /* Neutral Dark 900 */
+		font-weight: 600;
+		padding: 0.875rem 1rem;
+		border-bottom: 1px solid #e5e7eb;
+		font-size: 0.825rem;
+		letter-spacing: 0.02em;
+	}
+
+	.table-wrapper td {
+		padding: 0.875rem 1rem;
+		color: #404040; /* Neutral Grey 700 */
+		border-bottom: 1px solid #f3f4f6;
+		font-weight: 300; /* font-light */
+		line-height: 1.5;
+		vertical-align: top;
+	}
+
+	.table-wrapper tr:last-child td {
+		border-bottom: none;
+	}
+
+	.table-wrapper tbody tr:nth-child(even) {
+		background-color: #fafafa;
+	}
+
+	.table-wrapper tr {
+		transition: background-color 0.2s ease;
+	}
+
+	.table-wrapper tr:hover {
+		background-color: rgba(30, 16, 78, 0.015); /* Very subtle brand color hover tint */
+	}
+
+	.table-wrapper td strong, 
+	.table-wrapper td b {
+		font-weight: 600;
+		color: #171717;
+	}
+
+	/* Highlight first column in tables (usually Aspect or Platform) */
+	.table-wrapper td:first-child {
+		font-weight: 500;
+		color: #171717;
+	}
+
+	/* Markdown Bullet & Ordered Lists Styling */
+	.project-content ul {
+		list-style-type: disc;
+		padding-left: 1.5rem;
+		margin-bottom: 1.25rem;
+		color: #404040;
+		font-weight: 300;
+		font-size: 0.875rem;
+	}
+
+	.project-content ol {
+		list-style-type: decimal;
+		padding-left: 1.5rem;
+		margin-bottom: 1.25rem;
+		color: #404040;
+		font-weight: 300;
+		font-size: 0.875rem;
+	}
+
+	@media (min-width: 768px) {
+		.project-content ul,
+		.project-content ol {
+			font-size: 1rem;
+		}
+	}
+
+	.project-content li {
+		margin-bottom: 0.5rem;
+		line-height: 1.625;
+	}
+
+	.project-content li::marker {
+		color: #1E104E; /* Royal Deep Indigo for bullet points */
+	}
+</style>
+

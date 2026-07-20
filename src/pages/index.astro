@@ -1,0 +1,320 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+
+const sortedProjects = projects.sort((a, b) => {
+	if (a.id === 'call-center-ai') return 1;
+	if (b.id === 'call-center-ai') return -1;
+	const yearA = parseInt(a.data.year || '0', 10);
+	const yearB = parseInt(b.data.year || '0', 10);
+	if (yearB === yearA) {
+		return a.data.title.localeCompare(b.data.title);
+	}
+	return yearB - yearA;
+});
+---
+
+<Layout title="Riki Mardiyanto | Product Designer" description="Riki Mardiyanto - Product Designer with 5+ years of experience. Portfolio of digital products.">
+	<main class="min-h-screen w-full flex items-center justify-center bg-white px-6 py-12 md:py-24">
+		<div class="w-full max-w-[520px] flex flex-col">
+			
+			<!-- PROFILE HEADER SECTION -->
+			<div class="flex items-center gap-6">
+				<!-- Avatar wrapper with premium soft ring shadow -->
+				<div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0 shadow-sm border border-neutral-100">
+					<img 
+						src="/profil-pic.png" 
+						alt="Riki Mardiyanto Profile" 
+						class="w-full h-full object-cover"
+						width="96"
+						height="96"
+					/>
+				</div>
+				
+				<!-- Bio texts -->
+				<div class="flex flex-col">
+					<h1 class="text-2xl md:text-[28px] font-display font-bold text-neutral-900 tracking-tight leading-tight">
+						<span class="highlight-stabilo">Riki Mardiyanto</span>
+					</h1>
+					<p class="text-sm md:text-base text-neutral-600 font-light mt-1.5 leading-snug">
+						<strong class="font-semibold text-neutral-800">Product Designer</strong> with 5+ years of experience, specializing in end-to-end design—from ideation to AI-driven prototyping.
+					</p>
+				</div>
+			</div>
+
+			<!-- TABS NAVIGATION -->
+			<div class="flex p-1 gap-1 bg-white border border-neutral-100 rounded-full mt-10 mb-8 mr-auto w-fit">
+				<button 
+					id="tab-case-study" 
+					class="px-4 py-1.5 rounded-full text-xs md:text-sm font-display font-bold transition-all duration-200 cursor-pointer bg-neutral-50 text-neutral-900 focus:outline-none"
+				>
+					Case Study
+				</button>
+				<button 
+					id="tab-about" 
+					class="px-4 py-1.5 rounded-full text-xs md:text-sm font-display font-medium transition-all duration-200 cursor-pointer bg-transparent text-neutral-400 hover:text-neutral-600 focus:outline-none"
+				>
+					About
+				</button>
+			</div>
+
+			<!-- TAB CONTENT: CASE STUDY -->
+			<div id="content-case-study" class="transition-opacity duration-150 ease-in-out opacity-100 block">
+				<div class="flex flex-col gap-4">
+					{sortedProjects.map((project) => (
+						<a 
+							href={project.id === 'call-center-ai' ? '#' : `/projects/${project.id}`} 
+							data-coming-soon={project.id === 'call-center-ai' ? 'true' : undefined}
+							class="group flex items-center justify-between p-4 bg-white hover:bg-neutral-50 border border-neutral-100 rounded-2xl transition-all duration-300 hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] cursor-pointer"
+						>
+							<div class="flex items-center gap-4">
+								{project.data.logoType === 'axiapp' && (
+									<div class="w-14 h-14 flex items-center justify-center rounded-xl bg-indigo-50/50 border border-indigo-100/50 overflow-hidden shrink-0 shadow-inner">
+										<img src="/axiapp-logo.png" alt="Axiapp Logo" class="w-full h-full object-contain p-2" />
+									</div>
+								)}
+								{project.data.logoType === 'costlabs' && (
+									<div class="w-14 h-14 flex items-center justify-center rounded-xl bg-sky-50/50 border border-sky-100/50 overflow-hidden shrink-0 shadow-inner">
+										<img src="/costlabs-logo.png" alt="Costlabs Logo" class="w-full h-full object-contain p-2" />
+									</div>
+								)}
+								{project.data.logoType === 'giwang-sumsel' && (
+									<div class="w-14 h-14 flex items-center justify-center rounded-xl bg-red-50/50 border border-red-100/50 overflow-hidden shrink-0 shadow-inner">
+										<img src="/giwang-logo.png" alt="Giwang Sumsel Logo" class="w-full h-full object-contain p-2" />
+									</div>
+								)}
+								{project.data.logoType === 'call-center-ai' && (
+									<div class="w-14 h-14 flex items-center justify-center rounded-xl bg-violet-50/50 border border-violet-100/50 overflow-hidden shrink-0 shadow-inner">
+										<img src="/callcenter-logo.png" alt="Call Center AI Logo" class="w-full h-full object-contain p-2" />
+									</div>
+								)}
+								
+								<div class="flex flex-col">
+									<h3 class="text-base md:text-[17px] font-bold text-neutral-900 leading-tight group-hover:text-accent-brand transition-colors">
+										{project.data.title}
+									</h3>
+									<p class="text-xs md:text-sm text-neutral-400 font-medium mt-1">
+										{project.data.client} &ndash; {project.data.year}
+									</p>
+								</div>
+							</div>
+							
+							<!-- Right Chevron Icon -->
+							<div class="text-neutral-300 group-hover:text-accent-brand group-hover:translate-x-0.5 transition-all duration-300">
+								<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+									<path d="m9 18 6-6-6-6"/>
+								</svg>
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+
+			<!-- TAB CONTENT: ABOUT -->
+			<div id="content-about" class="transition-opacity duration-150 ease-in-out opacity-0 hidden">
+				<div class="flex flex-col gap-6">
+					<!-- Detailed Profile Bio -->
+					<div class="text-neutral-600 font-light text-sm md:text-base leading-relaxed space-y-4">
+						<p>
+							Hi, I'm <strong class="font-bold text-neutral-900 highlight-stabilo">Riki Mardiyanto</strong>. Over the past 5+ years, I have been designing digital products that combine intuitive functionality with exceptional user experiences.
+						</p>
+						<p>
+							I specialize in crafting intuitive digital experiences using Figma, rapidly building MVPs and prototypes with AI tools like Claude Code and Google Antigravity, and conducting user-centric research to bridge the gap between business objectives and user needs. I have collaborated with various companies to deliver impactful designs, ranging from gamified telecom utilities to enterprise management platforms.
+						</p>
+					</div>
+
+					<!-- Key Skills / Expertise -->
+					<div class="mt-2">
+						<h3 class="text-xs font-display font-bold text-neutral-900 uppercase tracking-wider mb-3">
+							<span class="highlight-stabilo">Core Expertise</span>
+						</h3>
+						<div class="flex flex-wrap gap-2">
+							<span class="px-3.5 py-1.5 bg-neutral-50 border border-neutral-100 text-xs md:text-sm text-neutral-600 font-medium rounded-full">UI/UX Design</span>
+							<span class="px-3.5 py-1.5 bg-neutral-50 border border-neutral-100 text-xs md:text-sm text-neutral-600 font-medium rounded-full">Interaction Design</span>
+							<span class="px-3.5 py-1.5 bg-neutral-50 border border-neutral-100 text-xs md:text-sm text-neutral-600 font-medium rounded-full">AI-Driven Prototyping</span>
+							<span class="px-3.5 py-1.5 bg-neutral-50 border border-neutral-100 text-xs md:text-sm text-neutral-600 font-medium rounded-full">User Research</span>
+							<span class="px-3.5 py-1.5 bg-neutral-50 border border-neutral-100 text-xs md:text-sm text-neutral-600 font-medium rounded-full">MVP Development</span>
+						</div>
+					</div>
+
+					<!-- Contact Info & Links -->
+					<div class="mt-4 pt-6 border-t border-neutral-100">
+						<h3 class="text-xs font-display font-bold text-neutral-900 uppercase tracking-wider mb-4">
+							<span class="highlight-stabilo">Contact &amp; Links</span>
+						</h3>
+						<div class="flex flex-col gap-3.5 text-sm">
+							<div class="flex items-center justify-between py-1 border-b border-neutral-50">
+								<span class="text-neutral-400 font-medium">Resume / CV</span>
+								<a href="https://drive.google.com/file/d/1gMba5WXiwWenaV98vo_v_zh_OxwB14mJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-neutral-800 hover:text-accent-brand font-semibold transition-colors duration-200 flex items-center gap-1">
+									View CV
+									<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="inline">
+										<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+									</svg>
+								</a>
+							</div>
+							<div class="flex items-center justify-between py-1 border-b border-neutral-50">
+								<span class="text-neutral-400 font-medium">Email</span>
+								<a href="mailto:rikimardiyanto@outlook.com" class="text-neutral-800 hover:text-accent-brand font-semibold transition-colors duration-200">
+									rikimardiyanto@outlook.com
+								</a>
+							</div>
+							<div class="flex items-center justify-between py-1 border-b border-neutral-50">
+								<span class="text-neutral-400 font-medium">Whatsapp</span>
+								<a href="https://wa.me/6285896297283" target="_blank" rel="noopener noreferrer" class="text-neutral-800 hover:text-accent-brand font-semibold transition-colors duration-200">
+									+62 858-9629-7283
+								</a>
+							</div>
+							<div class="flex items-center justify-between py-1 border-b border-neutral-50">
+								<span class="text-neutral-400 font-medium">Linkedin</span>
+								<a href="https://www.linkedin.com/in/riki-mardiyanto-222b67162/" target="_blank" rel="noopener noreferrer" class="text-neutral-800 hover:text-accent-brand font-semibold transition-colors duration-200 flex items-center gap-1">
+									riki-mardiyanto-222b67162
+									<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="inline">
+										<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+									</svg>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- DECORATIVE ACCENT LINE (BOTTOM) -->
+			<div class="my-10 flex justify-center">
+				<div class="w-[32px] h-[3px] bg-accent-brand rounded-full"></div>
+			</div>
+
+			
+		</div>
+	</main>
+
+	<!-- COMING SOON MODAL -->
+	<div 
+		id="coming-soon-modal" 
+		class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/40 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 ease-out"
+	>
+		<div 
+			id="modal-card" 
+			class="w-full max-w-sm bg-white border border-neutral-100 rounded-3xl p-6 shadow-xl transform scale-95 transition-all duration-300 ease-out flex flex-col items-center text-center"
+		>
+			<!-- Icon Wrapper -->
+			<div class="w-16 h-16 rounded-2xl bg-violet-50 border border-violet-100/50 flex items-center justify-center text-accent-brand mb-4">
+				<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#1E104E]">
+					<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+					<path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+				</svg>
+			</div>
+			
+			<h3 class="text-lg font-bold text-neutral-900 tracking-tight font-display mb-2">
+				Case Study Coming Soon
+			</h3>
+			<p class="text-sm text-neutral-500 font-light leading-relaxed mb-6">
+				I'm currently polishing the interactive prototype and compiling the design insights. Check back soon or request early access via contact details in the About tab!
+			</p>
+			
+			<button 
+				id="close-modal-btn" 
+				class="w-full py-3 bg-[#1E104E] hover:bg-neutral-800 text-white font-semibold text-sm rounded-xl shadow-sm hover:shadow transition-all duration-300 cursor-pointer focus:outline-none"
+			>
+				Close
+			</button>
+		</div>
+	</div>
+
+	<script>
+		// Tabs switching logic with smooth opacity transitions
+		const tabCaseStudy = document.getElementById('tab-case-study');
+		const tabAbout = document.getElementById('tab-about');
+		const contentCaseStudy = document.getElementById('content-case-study');
+		const contentAbout = document.getElementById('content-about');
+
+		function setActiveTab(active: 'case-study' | 'about') {
+			if (active === 'case-study') {
+				// Tab buttons styling
+				tabCaseStudy?.classList.add('bg-neutral-50', 'text-neutral-900', 'font-bold');
+				tabCaseStudy?.classList.remove('bg-transparent', 'text-neutral-400', 'font-medium');
+				
+				tabAbout?.classList.remove('bg-neutral-50', 'text-neutral-900', 'font-bold');
+				tabAbout?.classList.add('bg-transparent', 'text-neutral-400', 'font-medium');
+
+				// Toggle sections with transitions
+				if (contentAbout && contentCaseStudy) {
+					contentAbout.classList.add('opacity-0');
+					setTimeout(() => {
+						contentAbout.classList.add('hidden');
+						contentCaseStudy.classList.remove('hidden');
+						// Trigger reflow
+						contentCaseStudy.offsetHeight;
+						contentCaseStudy.classList.remove('opacity-0');
+					}, 150);
+				}
+			} else {
+				// Tab buttons styling
+				tabAbout?.classList.add('bg-neutral-50', 'text-neutral-900', 'font-bold');
+				tabAbout?.classList.remove('bg-transparent', 'text-neutral-400', 'font-medium');
+				
+				tabCaseStudy?.classList.remove('bg-neutral-50', 'text-neutral-900', 'font-bold');
+				tabCaseStudy?.classList.add('bg-transparent', 'text-neutral-400', 'font-medium');
+
+				// Toggle sections with transitions
+				if (contentCaseStudy && contentAbout) {
+					contentCaseStudy.classList.add('opacity-0');
+					setTimeout(() => {
+						contentCaseStudy.classList.add('hidden');
+						contentAbout.classList.remove('hidden');
+						// Trigger reflow
+						contentAbout.offsetHeight;
+						contentAbout.classList.remove('opacity-0');
+					}, 150);
+				}
+			}
+		}
+
+		tabCaseStudy?.addEventListener('click', () => setActiveTab('case-study'));
+		tabAbout?.addEventListener('click', () => setActiveTab('about'));
+
+		// Modal controls
+		const modal = document.getElementById('coming-soon-modal');
+		const modalCard = document.getElementById('modal-card');
+		const closeBtn = document.getElementById('close-modal-btn');
+		const triggers = document.querySelectorAll('[data-coming-soon="true"]');
+
+		function openModal() {
+			if (modal) {
+				modal.classList.remove('opacity-0', 'pointer-events-none');
+				modal.classList.add('opacity-100');
+			}
+			if (modalCard) {
+				modalCard.classList.remove('scale-95');
+				modalCard.classList.add('scale-100');
+			}
+		}
+
+		function closeModal() {
+			if (modal) {
+				modal.classList.add('opacity-0', 'pointer-events-none');
+				modal.classList.remove('opacity-100');
+			}
+			if (modalCard) {
+				modalCard.classList.add('scale-95');
+				modalCard.classList.remove('scale-100');
+			}
+		}
+
+		triggers.forEach(trigger => {
+			trigger.addEventListener('click', (e) => {
+				e.preventDefault();
+				openModal();
+			});
+		});
+
+		closeBtn?.addEventListener('click', closeModal);
+		modal?.addEventListener('click', (e) => {
+			if (e.target === modal) {
+				closeModal();
+			}
+		});
+	</script>
+</Layout>
