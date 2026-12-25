@@ -1,7 +1,7 @@
 // Sumber: CV Riki Mardiyanto.pdf
 export const profile = {
   name: 'Riki Mardiyanto',
-  role: 'Product Engineer',
+  role: 'Product Designer',
   location: 'Palembang, Indonesia',
   phone: '+6285896297283',
   phoneDisplay: '+62 858-9629-7283',

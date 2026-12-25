@@ -77,7 +77,7 @@ function Sidebar({ active }) {
         </h1>
         <h2 className="sidebar__role">{profile.role}</h2>
         <p className="sidebar__tagline">
-          A UI/UX designer who now also builds web interfaces with code.
+          I design SaaS, AI, and mobile products, and build them in React.
         </p>
 
         <nav className="section-nav" aria-label="Section navigation">
@@ -169,22 +169,21 @@ function Home() {
           <h2 className="section__heading">About</h2>
           <div className="about">
             <p>
-              Hello! I'm Riki. My foundation is in UI/UX design—crafting user flows,
-              wireframes, and prototypes for mobile apps and dashboards. Over the last two
-              years, I crossed into front-end engineering with{' '}
-              <span className="hl">HTML, CSS, JavaScript, and React</span>, turning static
-              specs into working UI myself.
+              Hi, I'm Riki, a product designer with{' '}
+              <span className="hl">6+ years of experience</span> in web and mobile products.
+              I work from user flows and wireframes to design systems and working interfaces.
             </p>
             <p>
-              At <span className="hl">PKIT</span>, where I work as a Product Designer, that
-              hybrid workflow helps me drive 30+ projects from early wireframes to live
-              implementation, accelerated by AI coding agents such as{' '}
-              <span className="hl">Claude Code</span>.
+              At <span className="hl">PKIT</span>, I've led the design of 30+ projects,
+              including SaaS products. I also build in{' '}
+              <span className="hl">HTML, CSS, JavaScript, and React</span>, using AI coding
+              agents such as <span className="hl">Claude Code</span> to turn designs into
+              working products faster.
             </p>
             <p>
-              Before that, I worked on <span className="hl">Axiapp</span> in collaboration
-              with XL Axiata during my time at Alterra Academy, and delivered web UI for
-              global clients at Tokenmind. Background: B.Sc. in Information Systems.
+              Before that, I designed <span className="hl">Axiapp</span> for XL Axiata at
+              Alterra Academy, and web and mobile interfaces for international clients at
+              Tokenmind. I hold a bachelor's degree in Information Systems.
             </p>
           </div>
         </section>
