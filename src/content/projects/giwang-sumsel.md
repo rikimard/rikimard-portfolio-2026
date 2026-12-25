@@ -1,22 +1,3 @@
----
-title: "Giwang Sumsel App"
-caseStudyTitle: "Giwang Sumsel — UI Case Study"
-subtitle: "Redesign of the Official Tourism App of South Sumatra Province"
-category: "Mobile Design"
-client: "Department of Tourism"
-year: "2024"
-role: "UI Designer"
-services: "UI Redesign, Heuristic Evaluation, Benchmarking"
-logoType: "giwang-sumsel"
-mockupUrl: "/Giwang-1.jpg"
-metrics:
-  - value: "+50%"
-    label: "Tourist Registrations"
-  - value: "4.8★"
-    label: "App Store Rating"
-  - value: "100+"
-    label: "Mapped Heritage Spots"
----
 
 | Platform | Role | Method | Tools |
 |---|---|---|---|
@@ -55,7 +36,7 @@ Content categories had no supporting icons. Users had to read every label instea
 **Heuristic 8 — Aesthetic & Minimalist Design**
 The homepage displayed too many content types at once — breaking news, large photos, recommendations, social media — with no hierarchy. Everything competed for attention equally.
 
-![Heuristic Evaluation - Annotations of Old Homepage Design Issues](./images/Giwang%20Old%20Design.jpg)
+![Heuristic Evaluation - Annotations of Old Homepage Design Issues](/projects/giwang-sumsel/old-design.webp)
 *Figure 2: Annotation of heuristic issues discovered on the original homepage layout.*
 
 ## Competitor Benchmarking
@@ -71,7 +52,7 @@ I compared Giwang Sumsel against two regional tourism apps to identify proven UX
 
 Both competitors used bottom navigation and horizontal content filters — two patterns absent in Giwang Sumsel but already standard in mobile tourism apps.
 
-![Competitor Screen Analysis - Wisata Jabar & Visit Lombok](./images/Competitors.jpg)
+![Competitor Screen Analysis - Wisata Jabar & Visit Lombok](/projects/giwang-sumsel/competitors.webp)
 *Figure 3: Key screen interactions and features analyzed from competitor apps.*
 
 ## Design Decisions
@@ -81,13 +62,13 @@ Every decision below came directly from the audit and benchmarking findings — 
 **Navigation — top tabs to bottom nav**
 The old tab bar cut off labels and was hard to reach on large screens. Bottom navigation fixes both: labels are fully visible and it's ergonomic for one-handed use on Android.
 
-![Redesign Decision A: Top Tabs to Bottom Navigation](./images/Navigation.jpg)
+![Redesign Decision A: Top Tabs to Bottom Navigation](/projects/giwang-sumsel/navigation.webp)
 *Figure 4: Redesign of navigation from cramped top tabs to ergonomic bottom navigation.*
 
 **Card system — inconsistent list to standardized component**
 Old recommendation cards were small with minimal metadata. The new card system uses larger thumbnails with location label, title, and validity period — letting users scan without tapping into each item.
 
-![Redesign Decision C: Card Component Standardization](/card.jpg)
+![Redesign Decision C: Card Component Standardization](/projects/giwang-sumsel/card.webp)
 *Figure 6: Redesigning and standardizing UI cards to improve scannability.*
 
 

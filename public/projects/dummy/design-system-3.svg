@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, system-ui, sans-serif">
+  <rect width="1600" height="1000" fill="#0f172a"/>
+  <text x="96" y="140" font-size="28" font-weight="600" fill="#f080b7" letter-spacing="3">TYPOGRAPHY</text>
+  <text x="96" y="220" font-size="72" font-weight="700" fill="#e2e8f0">Type Scale · Inter</text>
+  <g fill="#e2e8f0">
+    <text x="96" y="360" font-size="88" font-weight="700">Heading 1</text>
+    <text x="96" y="470" font-size="64" font-weight="600">Heading 2</text>
+    <text x="96" y="560" font-size="44" font-weight="600">Heading 3</text>
+    <text x="96" y="640" font-size="30" fill="#94a3b8">Body — Teks isi yang nyaman dibaca untuk paragraf panjang.</text>
+    <text x="96" y="700" font-size="22" fill="#64748b" letter-spacing="2">CAPTION · LABEL</text>
+  </g>
+  <g font-size="22" fill="#64748b" text-anchor="end">
+    <text x="1504" y="360">88 / Bold</text>
+    <text x="1504" y="470">64 / Semibold</text>
+    <text x="1504" y="560">44 / Semibold</text>
+    <text x="1504" y="640">30 / Regular</text>
+    <text x="1504" y="700">22 / Medium</text>
+  </g>
+  <rect x="96" y="780" width="1408" height="2" fill="#1e293b"/>
+  <text x="1504" y="940" font-size="20" fill="#475569" text-anchor="end">DUMMY 3 / 3</text>
+</svg>

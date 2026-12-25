@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, system-ui, sans-serif">
+  <rect width="1600" height="1000" fill="#ffffff"/>
+  <text x="96" y="140" font-size="28" font-weight="600" fill="#e83c91" letter-spacing="3">FOUNDATIONS</text>
+  <text x="96" y="220" font-size="72" font-weight="700" fill="#0f172a">Color Palette</text>
+  <g font-size="22" fill="#475569">
+    <rect x="96" y="300" width="300" height="300" rx="24" fill="#e83c91"/><text x="96" y="650">Primary · #E83C91</text>
+    <rect x="436" y="300" width="300" height="300" rx="24" fill="#f080b7"/><text x="436" y="650">Accent · #F080B7</text>
+    <rect x="776" y="300" width="300" height="300" rx="24" fill="#0f172a"/><text x="776" y="650">Navy · #0F172A</text>
+    <rect x="1116" y="300" width="300" height="300" rx="24" fill="#e2e8f0"/><text x="1116" y="650">Slate · #E2E8F0</text>
+  </g>
+  <g>
+    <rect x="96" y="740" width="120" height="120" rx="16" fill="#fdeef5"/>
+    <rect x="236" y="740" width="120" height="120" rx="16" fill="#f9c6dd"/>
+    <rect x="376" y="740" width="120" height="120" rx="16" fill="#f59ac4"/>
+    <rect x="516" y="740" width="120" height="120" rx="16" fill="#e83c91"/>
+    <rect x="656" y="740" width="120" height="120" rx="16" fill="#b8226c"/>
+    <rect x="796" y="740" width="120" height="120" rx="16" fill="#7a1247"/>
+  </g>
+  <text x="1504" y="940" font-size="20" fill="#94a3b8" text-anchor="end">DUMMY 1 / 3</text>
+</svg>

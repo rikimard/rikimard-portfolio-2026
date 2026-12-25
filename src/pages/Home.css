@@ -1,0 +1,434 @@
+/* ---------- Kerangka: sidebar sticky kiri + konten kanan ---------- */
+.layout {
+  position: relative;
+  z-index: 1; /* di atas spotlight kursor */
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .layout { padding: 0 48px; }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 96px;
+  }
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar { padding-top: 48px; }
+
+@media (min-width: 1024px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    width: 48%;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 96px 0;
+  }
+}
+
+.sidebar__name {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--heading);
+}
+
+.sidebar__role {
+  margin: 12px 0 0;
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+.sidebar__tagline {
+  max-width: 20rem;
+  margin: 16px 0 0;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Navigasi dengan titik yang membesar saat aktif */
+.section-nav { display: none; }
+
+@media (min-width: 1024px) {
+  .section-nav { display: block; margin-top: 64px; }
+}
+
+.section-nav ul { width: max-content; margin: 0; padding: 0; list-style: none; }
+
+.section-nav a {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.section-nav__dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-right: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.section-nav__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.section-nav a:hover .section-nav__dot,
+.section-nav a:focus-visible .section-nav__dot {
+  background: var(--heading);
+}
+
+.section-nav a.is-active .section-nav__dot {
+  transform: scale(1.67);
+  background: var(--heading);
+}
+
+.section-nav a:hover .section-nav__label,
+.section-nav a:focus-visible .section-nav__label,
+.section-nav a.is-active .section-nav__label {
+  color: var(--heading);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* Imbangi padding pil agar ikon tetap lurus dengan teks di atasnya */
+  margin: 32px 0 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bentuk dasar: hanya ikon. Hover/fokus → pil rounded dengan teks kontak */
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--text);
+  transition: color 0.2s, background-color 0.25s, border-color 0.25s;
+}
+
+.socials svg { flex: none; width: 24px; height: 24px; }
+
+.socials__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: max-width 0.35s ease, margin-left 0.35s ease, opacity 0.2s ease;
+}
+
+.socials a:hover,
+.socials a:focus-visible {
+  border-color: rgba(148, 163, 184, 0.2);
+  background: rgba(30, 41, 59, 0.6);
+  color: var(--heading);
+}
+
+.socials a:hover .socials__label,
+.socials a:focus-visible .socials__label {
+  max-width: 16rem;
+  margin-left: 10px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socials a,
+  .socials__label { transition: none; }
+}
+
+/* ---------- Konten kanan ---------- */
+.content { padding: 96px 0; }
+
+@media (min-width: 1024px) {
+  .content { width: 52%; }
+}
+
+.section {
+  margin-bottom: 96px;
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 1024px) {
+  .section { margin-bottom: 144px; }
+}
+
+/* ---------- Desktop: satu layar = satu section ----------
+   Tiap section setinggi layar dengan isi di tengah. Perpindahan antar section/proyek
+   dianimasikan oleh hooks/useSectionPager.js (titik berhenti = elemen [data-snap]). */
+@media (min-width: 1024px) {
+  .snap-page .content { padding: 0; }
+
+  .snap-page .section {
+    min-height: 100vh;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 96px 0;
+    scroll-margin-top: 0;
+  }
+
+  /* Showcase mengatur tinggi & posisinya sendiri. Padding atas/bawah = jarak panggung
+     sticky ke tepi layar, jadi saat berhenti di proyek pertama/terakhir layar hanya
+     berisi section ini (sama dengan --stage-h di ProjectShowcase.css). */
+  .snap-page #projects {
+    display: block;
+    padding: calc((100vh - min(72vh, 500px) - 48px) / 2) 0;
+  }
+}
+
+/* Judul section: sticky di mobile, disembunyikan secara visual di desktop (diganti nav) */
+.section__heading {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -24px 16px;
+  padding: 20px 24px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+@media (min-width: 768px) {
+  .section__heading { margin: 0 -48px 16px; padding: 20px 48px; }
+}
+
+@media (min-width: 1024px) {
+  .section__heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.about p { margin: 0 0 16px; line-height: 1.65; }
+
+.hl { color: var(--heading); font-weight: 500; }
+a.hl:hover { color: var(--accent); }
+
+/* ---------- Daftar kartu (experience / projects) ---------- */
+.list { margin: 0; padding: 0; list-style: none; }
+.list > li + li { margin-top: 48px; }
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  transition: opacity 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .entry {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Latar kartu muncul saat hover, kartu lain meredup — hanya di desktop */
+.entry::before {
+  content: '';
+  position: absolute;
+  inset: -16px -24px;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 1024px) {
+  .list:hover > li .entry { opacity: 0.5; }
+  .list > li .entry:hover { opacity: 1; }
+  .entry:hover::before {
+    background: rgba(30, 41, 59, 0.5);
+    box-shadow:
+      inset 0 1px 0 0 rgba(148, 163, 184, 0.1),
+      0 10px 30px -15px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.entry__period {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.entry__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--heading);
+  transition: color 0.2s;
+}
+
+.entry:hover .entry__title { color: var(--accent); }
+
+/* ---------- Experience: logo + judul/periode + ringkasan 1 baris ---------- */
+.exp-list > li + li { margin-top: 12px; }
+
+.entry.exp {
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 16px 20px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: var(--radius);
+  background: rgba(30, 41, 59, 0.25);
+  transition: opacity 0.3s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Kartu sudah punya latar sendiri, matikan latar hover bawaan */
+.entry.exp::before { display: none; }
+
+@media (min-width: 1024px) {
+  .entry.exp:hover {
+    border-color: rgba(148, 163, 184, 0.25);
+    background: rgba(30, 41, 59, 0.5);
+  }
+}
+
+.exp__logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  /* Sama untuk logo maupun inisial, agar semua tile terlihat satu keluarga */
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+
+.exp__logo img { width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+
+/* Logo berlatar penuh (mis. Alterra): tanpa padding & tanpa garis tepi putih */
+.exp__logo--full:has(img) { box-shadow: none; }
+.exp__logo--full img { padding: 0; object-fit: cover; }
+
+.exp__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+
+.exp__period {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.exp__company {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Ringkasan selalu 1 baris, sisanya dipotong dengan "…" */
+.exp__summary {
+  margin: 8px 0 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Chip ungu lembut */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Skills ---------- */
+.skills__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.chips li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.more-link {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 48px;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.more-link { transition: color 0.2s; }
+.more-link:hover { color: var(--accent); }
+
+.footer-note {
+  max-width: 28rem;
+  margin-top: 96px;
+  padding-bottom: 32px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.footer-note__title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--heading);
+}

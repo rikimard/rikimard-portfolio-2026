@@ -1,49 +1,85 @@
----
-title: "Call Center AI"
-caseStudyTitle: "Rapid Prototyping a Call Center AI"
-subtitle: "Bridging the gap between conceptual design and functional software by leveraging AI coding assistants to build a high-fidelity, interactive prototype in record time."
-category: "Web Platform"
-client: "B2B SaaS Product"
-year: "2026"
-role: "Product Designer & Prototyper"
-services: "React, Tailwind CSS, HeroUI, AI Coding"
-logoType: "call-center-ai"
----
 
-**Role:** Product Designer & Prototyper  
-**Tech Stack:** React + Vite, Tailwind CSS, HeroUI  
-**AI Assistant:** Claude Code  
+| Platform | Role | Scope | Tools |
+|---|---|---|---|
+| Web dashboard | Product Designer & Prototyper | Flow, UI, design system, working prototype | FigCraft, React, Tailwind CSS, Claude Code |
 
----
+## Overview
 
-## The Challenge: Beyond Static Screens
+Citizens report emergencies and complaints through WhatsApp. An AI agent replies first: it asks for the location, answers general questions, and opens a ticket when the message is a real incident. Operators monitor everything from one dashboard and dispatch field officers.
 
-When designing an AI-driven Call Center dashboard, static mockups in Figma are often insufficient to validate the core user experience. Stakeholders and users need to interact with realistic states—such as real-time data handling, dynamic component rendering, and complex navigation flows. 
+My job was to design the operator's side of that system, and to make it real enough for stakeholders to click through.
 
-The challenge was to build a fully functional, interactive prototype to test these technical flows quickly, without waiting weeks for standard front-end development cycles.
+## Problem
 
-## The Technical Execution
+A chat inbox alone is a poor tool for handling incidents:
 
-To bypass the traditional handoff bottleneck, I took a hands-on approach to rapid prototyping. I utilized a modern front-end stack and AI-assisted development to bring the product logic to life instantly.
+- **Everything looks the same.** A question about opening hours sits next to a report of a building on fire.
+- **Status gets lost.** Once an officer is contacted, the conversation doesn't show whether anyone has left, arrived, or finished.
+- **AI needs supervision.** Operators have to see what the bot is saying and take over without confusing the citizen.
 
-### 1. Scaffolding with React + Vite
-Speed was the primary goal. I chose **Vite** combined with **React** to set up the development environment. Vite provided instant server start and lightning-fast Hot Module Replacement (HMR), allowing me to iterate on the functional logic and state management without any compilation delays.
+## The Core Flow
 
-### 2. AI-Assisted Development via Claude Code
-Instead of writing boilerplate code manually, I integrated **Claude Code** into my workflow. By engineering precise technical prompts, I used Claude to:
-* Generate complex state management logic for call queues and user profiles.
-* Structure the component hierarchy.
-* Debug React hooks and routing issues on the fly.
-This AI-driven approach reduced the coding time by over 70%, allowing me to act as a technical director rather than a manual coder.
+I focused on one path from start to finish: an incoming report becomes a ticket, and the ticket moves through five states until it is closed.
 
-### 3. Rapid Assembly using HeroUI & Tailwind CSS
-To ensure the prototype looked polished without spending time writing custom CSS, I utilized **HeroUI**. 
-* **Plug-and-Play Components:** I integrated HeroUI’s accessible, pre-built components (like data tables, modals, and navigation bars) directly into the React environment.
-* **Tailwind CSS:** For any specific layout adjustments, I used Tailwind’s utility classes directly within the JSX markup, ensuring the layout was fully responsive and strictly aligned with the required data structure.
+![User flow from login to a closed ticket](/projects/call-center-ai/user-flow.webp)
+*Figure 2: Eight screens covering the full journey of one report.*
 
-## Outcomes & Impact
+## From Wireframe to High Fidelity
 
-By leveraging Claude Code alongside a modern React stack, I successfully delivered a functional Call Center AI prototype in a fraction of the traditional development time. 
+The inbox uses three columns: who is talking, what was said, and who they are. The wireframe view shows that this hierarchy holds up on size, position, and contrast alone, before color adds meaning.
 
-* **Functional Validation:** Stakeholders could click through a working web application, testing dynamic data states rather than imagining them through static screens.
-* **Seamless Handoff:** Because the prototype was built using standard production technologies (React/Tailwind), the codebase provided a highly accurate structural reference for the engineering team, drastically reducing friction during the final development phase.
+![Inbox as a wireframe and in high fidelity](/projects/call-center-ai/wireframe-to-hifi.webp)
+*Figure 3: The same inbox at two levels of fidelity. The wireframes were documented from the finished interface.*
+
+## Design Decisions
+
+### Separate consultations from reports
+
+Every conversation carries a label. *Konsultasi* (consultation) means the AI is answering. *Laporan* (report) means there is a ticket and an officer is involved. Operators can scan the list and see where human action is needed.
+
+![Inbox with labelled conversations](/projects/call-center-ai/inbox.webp)
+*Figure 4: Labels, ticket codes, and status dots make the list scannable.*
+
+### Make the AI visible, and easy to interrupt
+
+A bar above the reply field always says who is handling the chat. One click on *Ambil alih* (take over) hands it to the operator, and the same place gives it back to the bot.
+
+### Give the loudest color to what needs action
+
+Unassigned, assigned, and en-route tickets use solid colors. Arrived, closed, and false-alarm tickets are muted. The eye lands on open work first.
+
+### Keep the whole ticket in one drawer
+
+The AI summary comes first, followed by the reporter, map, assignment, and timeline. It opens on top of the inbox, so the operator never loses the conversation.
+
+![Ticket drawer in five states](/projects/call-center-ai/ticket-states.webp)
+*Figure 5: One drawer, five states. The available actions change with the status. The map is illustrative.*
+
+## Design System
+
+The interface is built on 27 color tokens, each with a light and a dark value, so both themes come from the same components.
+
+![Color tokens in light and dark](/projects/call-center-ai/tokens.webp)
+*Figure 6: Color tokens. The left half is light mode, the right half is dark mode.*
+
+![Component overview](/projects/call-center-ai/components.webp)
+*Figure 7: Part of the component set: buttons, inputs, chips, ticket status, and stat cards.*
+
+![Dashboard in light and dark mode](/projects/call-center-ai/themes.webp)
+*Figure 8: The dashboard in both themes.*
+
+## Building It with AI
+
+Static screens can't show live data, changing states, or a bot replying in real time. So I built the prototype in code with **React, Vite, and Tailwind CSS**, using **Claude Code** as my coding assistant.
+
+I directed the structure, states, and visual rules. Claude Code helped write components and state logic and debug issues along the way. Changing a decision meant changing the product itself, not redrawing a set of screens.
+
+## Outcome
+
+- **Stakeholders tested a working product.** They clicked through a real web application instead of imagining behavior from static screens.
+- **One complete flow, documented.** Eight screens, in wireframe, light, and dark.
+- **A reusable foundation.** Shared tokens and components that new pages can build on.
+
+## Reflection
+
+Designing for AI was mostly about designing trust: showing what the bot is doing, and making it easy to step in. With more time, I would run task-based tests with operators under time pressure, and measure how quickly they spot an unassigned critical ticket.

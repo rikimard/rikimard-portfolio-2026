@@ -1,0 +1,144 @@
+/* Halaman studi kasus — memakai warna & skala sudut dari index.css */
+.case {
+  position: relative;
+  z-index: 1; /* di atas spotlight kursor */
+  max-width: 848px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 96px 24px;
+}
+
+@media (min-width: 768px) { .case { padding: 96px 48px; } }
+
+.case__back {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 48px;
+  font-weight: 600;
+  color: var(--heading);
+  transition: color 0.2s;
+}
+.case__back:hover { color: var(--accent); }
+
+.case__kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.case__kicker img {
+  width: 48px;
+  height: 48px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.case__kicker img.is-full {
+  padding: 0;
+  background: none;
+}
+
+.case__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--heading);
+}
+
+.case__lede { margin: 16px 0 0; font-size: 1.125rem; line-height: 1.6; }
+
+.case__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 0.875rem;
+}
+
+.case__meta dt {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case__meta dd { margin: 0; color: var(--heading); }
+
+.case__hero { margin: 48px 0; }
+.case__hero img { display: block; width: 100%; border-radius: var(--radius-lg); }
+
+.case__hero figcaption,
+.case__body p:has(img) em {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  font-style: normal;
+  text-align: center;
+  color: var(--text);
+}
+
+.case__body { line-height: 1.7; }
+.case__body p { margin: 0 0 20px; }
+.case__body strong { font-weight: 600; color: var(--heading); }
+
+.case__body h2,
+.case__body h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+.case__body h2 { margin: 56px 0 16px; font-size: 1.5rem; }
+.case__body h3 { margin: 32px 0 12px; font-size: 1.125rem; }
+
+.case__body ul,
+.case__body ol { margin: 0 0 20px; padding-left: 24px; }
+.case__body li { margin-bottom: 8px; }
+.case__body li::marker { color: var(--accent); }
+
+.case__body hr { margin: 32px 0; border-color: rgba(148, 163, 184, 0.3); }
+
+.case__body p:has(img) { margin: 32px 0; }
+.case__body p a { display: block; }
+.case__body p a + a,
+.case__body p a + br + a { margin-top: 16px; }
+.case__body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.case__table {
+  margin: 32px 0;
+  overflow-x: auto;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: var(--radius);
+  background: rgba(30, 41, 59, 0.25);
+}
+
+.case__table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.875rem; }
+.case__table th,
+.case__table td { padding: 14px 16px; text-align: left; vertical-align: top; }
+.case__table th { font-weight: 600; color: var(--heading); }
+.case__table td { border-top: 1px solid rgba(148, 163, 184, 0.12); }
+
+.case__cta {
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+.case__cta p { margin: 0 0 8px; color: var(--heading); }
+.case__cta a { font-weight: 600; color: var(--accent); }
+.case__cta a:hover { text-decoration: underline; }

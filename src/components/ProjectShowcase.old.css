@@ -1,0 +1,360 @@
+/* ---------- Kartu proyek (dasar, dipakai juga di mobile) ---------- */
+.showcase {
+  --card-h: min(72vh, 620px);
+  --stage-h: calc(var(--card-h) + 48px);
+}
+
+.showcase__cards {
+  display: grid;
+  gap: 24px;
+}
+
+.showcase__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(24px, 3.5vw, 40px);
+  border-radius: var(--radius-lg);
+  color: #0f172a;
+}
+
+.showcase__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.showcase__mockup {
+  flex: 1;
+  min-height: 200px;
+  /* Flex (bukan grid) agar max-height: 100% pada mockup terhitung dari tinggi area ini */
+  display: flex;
+  align-items: center;
+}
+
+/* Mockup selebar konten kartu: tepi kiri & kanan lurus dengan judul */
+.showcase__shot {
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 40px -16px rgba(15, 23, 42, 0.4);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Area gambar di dalam bingkai (di bawah chrome browser bila ada) */
+.showcase__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ---- Frame 'browser': screenshot mentah dalam jendela browser ---- */
+.showcase__shot--browser {
+  --chrome-h: 34px;
+  aspect-ratio: 16 / 10.4;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 30px 60px -24px rgba(15, 23, 42, 0.45);
+}
+
+.showcase__shot--browser .showcase__viewport { top: var(--chrome-h); }
+
+.showcase__chrome {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--chrome-h);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: #f1f3f6;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.showcase__chrome-dots { display: flex; gap: 6px; }
+
+.showcase__chrome-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.showcase__chrome-dots i:nth-child(2) { background: #febc2e; }
+.showcase__chrome-dots i:nth-child(3) { background: #28c840; }
+
+.showcase__chrome-bar {
+  flex: 0 1 46%;
+  min-width: 0;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.showcase__chrome-bar svg { flex: none; width: 10px; height: 10px; opacity: 0.6; }
+
+/* Imbangi titik-titik kiri agar alamat benar-benar di tengah */
+.showcase__chrome::after { content: ''; width: 42px; flex: none; }
+
+/* ---- Frame 'image': banner 16:9 yang sudah jadi ---- */
+.showcase__shot--image { aspect-ratio: 16 / 9; }
+.showcase__shot--image .showcase__slides img { object-position: center; }
+
+/* ---- Frame 'device': gambar sudah mockup perangkat (PNG/WebP transparan) ---- */
+.showcase__shot--device {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.showcase__shot--device .showcase__slides img {
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 28px 28px rgba(15, 23, 42, 0.28));
+}
+
+/* ---- Komposisi desktop + mobile (field `phone`) ---- */
+.showcase__duo {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9.6;
+}
+
+/* Jendela desktop di kiri atas, menyisakan ruang untuk ponsel di kanan bawah */
+.showcase__duo .showcase__shot {
+  position: absolute;
+  top: 0;
+  bottom: 7%;
+  left: 0;
+  width: 86%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.showcase__phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 86%;
+  /* Gaya sama dengan jendela browser: putih, border tipis, sudut kecil */
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 30px 60px -24px rgba(15, 23, 42, 0.45);
+}
+
+.showcase__phone img {
+  display: block;
+  height: 100%;
+  width: auto;
+  aspect-ratio: auto 9 / 19.5;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 640px) {
+  .showcase__phone { border-radius: 8px; }
+}
+
+/* Rel gambar yang digeser ke kiri; tiap gambar selebar bingkai */
+.showcase__slides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Screenshot dashboard: tampilkan dari pojok kiri atas agar menu & judul tetap terlihat */
+.showcase__slides img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.showcase__slide-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  transform: translateX(-50%);
+}
+
+.showcase__slide-dots button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.showcase__slide-dots button.is-active {
+  width: 18px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__slides { transition: none; }
+}
+
+.showcase__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.showcase__link {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #0f172a;
+  transition: color 0.2s;
+}
+
+.showcase__link:hover { color: var(--primary); }
+.showcase__link svg { width: 28px; height: 28px; }
+
+.showcase__cats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.showcase__nav { display: none; }
+.showcase__snap { display: none; }
+
+/* ---------- Desktop: panggung sticky, kartu berganti saat scroll ---------- */
+@media (min-width: 1024px) {
+  .showcase {
+    position: relative;
+    /* Ruang scroll: satu langkah 70vh per proyek tambahan */
+    height: calc((var(--count) - 1) * 70vh + var(--stage-h));
+  }
+
+  /* Titik snap proyek ke-i: posisi scroll saat panggung sticky tepat di tengah layar
+     dan proyek ke-i aktif (dibaca oleh hooks/useSectionPager.js) */
+  .showcase__snap {
+    /* Wajib tampil (meski tak terlihat): elemen display:none tidak punya posisi,
+       sehingga pager tidak bisa membaca titik berhenti proyek */
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    top: calc(var(--i) * 70vh - (100vh - var(--stage-h)) / 2);
+    pointer-events: none;
+  }
+
+  .showcase__stage {
+    position: sticky;
+    top: calc((100vh - var(--stage-h)) / 2);
+    height: var(--stage-h);
+  }
+
+  .showcase__cards {
+    position: relative;
+    display: block;
+    height: var(--card-h);
+  }
+
+  .showcase__card {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .showcase__card.is-past { transform: translateY(-32px) scale(0.97); }
+
+  .showcase__card.is-active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .showcase__mockup { min-height: 0; }
+
+  .showcase__nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 48px;
+  }
+
+  .showcase__counter {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .showcase__dots { display: flex; gap: 6px; }
+
+  .showcase__dots button {
+    width: 20px;
+    height: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: rgba(148, 163, 184, 0.3);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .showcase__dots button:hover { background: rgba(148, 163, 184, 0.6); }
+
+  .showcase__dots button.is-active {
+    width: 40px;
+    background: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__card,
+  .showcase__dots button { transition: none; }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, system-ui, sans-serif">
+  <rect width="1600" height="1000" fill="#fdf2f8"/>
+  <text x="96" y="140" font-size="28" font-weight="600" fill="#e83c91" letter-spacing="3">COMPONENTS</text>
+  <text x="96" y="220" font-size="72" font-weight="700" fill="#0f172a">Buttons &amp; Inputs</text>
+  <g font-size="28" font-weight="600" text-anchor="middle">
+    <rect x="96" y="300" width="280" height="88" rx="44" fill="#e83c91"/><text x="236" y="354" fill="#fff">Primary</text>
+    <rect x="406" y="300" width="280" height="88" rx="44" fill="#fff" stroke="#e83c91" stroke-width="3"/><text x="546" y="354" fill="#e83c91">Secondary</text>
+    <rect x="716" y="300" width="280" height="88" rx="44" fill="#0f172a"/><text x="856" y="354" fill="#fff">Dark</text>
+    <rect x="1026" y="300" width="280" height="88" rx="44" fill="#e2e8f0"/><text x="1166" y="354" fill="#94a3b8">Disabled</text>
+  </g>
+  <g font-size="24">
+    <text x="96" y="480" fill="#475569" font-weight="600">Email</text>
+    <rect x="96" y="500" width="640" height="88" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="128" y="554" fill="#94a3b8">nama@email.com</text>
+    <text x="816" y="480" fill="#475569" font-weight="600">Password</text>
+    <rect x="816" y="500" width="640" height="88" rx="16" fill="#fff" stroke="#e83c91" stroke-width="3"/>
+    <text x="848" y="554" fill="#0f172a">••••••••••</text>
+  </g>
+  <g>
+    <rect x="96" y="660" width="1360" height="200" rx="24" fill="#fff" stroke="#f1d3e2" stroke-width="2"/>
+    <circle cx="196" cy="760" r="48" fill="#f9c6dd"/>
+    <rect x="276" y="720" width="420" height="28" rx="14" fill="#0f172a"/>
+    <rect x="276" y="772" width="640" height="20" rx="10" fill="#cbd5e1"/>
+    <rect x="1236" y="726" width="160" height="68" rx="34" fill="#e83c91"/>
+  </g>
+  <text x="1504" y="940" font-size="20" fill="#94a3b8" text-anchor="end">DUMMY 2 / 3</text>
+</svg>

@@ -1,0 +1,226 @@
+/* ---------- Kartu proyek: kotak warna lembut + satu baris info di bawahnya ---------- */
+.showcase {
+  /* Samakan dengan padding #projects di Home.css */
+  --card-h: min(72vh, 500px);
+  --stage-h: calc(var(--card-h) + 48px);
+}
+
+.showcase__cards {
+  display: grid;
+  gap: 40px;
+}
+
+.showcase__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.showcase__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #d4d4d6; /* cadangan bila project tidak punya `bg` */
+}
+
+/* Area mockup: jarak ke tepi kotak sama di semua proyek */
+.showcase__shots {
+  position: absolute;
+  inset: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3%;
+}
+
+/* Screenshot tampil utuh, tanpa bingkai */
+.showcase__shots img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4px;
+  box-shadow: 0 24px 32px -16px rgba(0, 0, 0, 0.28);
+}
+
+.showcase__shots--mobile img {
+  max-width: 31%;
+  border-radius: 18% / 8.4%;
+}
+
+/* Mockup Android: bingkai sudah ada di gambar, bayangan mengikuti bentuknya */
+.showcase__shots--android img {
+  max-width: 31%;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.25));
+}
+
+@media (max-width: 640px) {
+  .showcase__frame { border-radius: 16px; }
+  .showcase__shots { inset: 18px; }
+}
+
+.showcase__info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.showcase__logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+
+.showcase__logo--full {
+  padding: 0;
+  border-radius: 10px;
+  background: none;
+}
+
+.showcase__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--heading);
+}
+
+.showcase__title a { transition: color 0.2s; }
+.showcase__title a:hover,
+.showcase__frame:hover + .showcase__info .showcase__title a { color: var(--accent); }
+
+.showcase__tag {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(148, 163, 184, 0.15);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 480px) { .showcase__tag { display: none; } }
+
+.showcase__year {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.showcase__year svg { width: 20px; height: 20px; color: var(--muted); }
+
+.showcase__nav { display: none; }
+.showcase__snap { display: none; }
+
+/* ---------- Desktop: panggung sticky, kartu berganti saat scroll ---------- */
+@media (min-width: 1024px) {
+  .showcase {
+    position: relative;
+    /* Ruang scroll: satu langkah 70vh per proyek tambahan */
+    height: calc((var(--count) - 1) * 70vh + var(--stage-h));
+  }
+
+  /* Titik snap proyek ke-i: posisi scroll saat panggung sticky tepat di tengah layar
+     dan proyek ke-i aktif (dibaca oleh hooks/useSectionPager.js) */
+  .showcase__snap {
+    /* Wajib tampil (meski tak terlihat): elemen display:none tidak punya posisi,
+       sehingga pager tidak bisa membaca titik berhenti proyek */
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    top: calc(var(--i) * 70vh - (100vh - var(--stage-h)) / 2);
+    pointer-events: none;
+  }
+
+  .showcase__stage {
+    position: sticky;
+    top: calc((100vh - var(--stage-h)) / 2);
+    height: var(--stage-h);
+  }
+
+  .showcase__cards {
+    position: relative;
+    display: block;
+    height: var(--card-h);
+  }
+
+  .showcase__card {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .showcase__card.is-past { transform: translateY(-32px) scale(0.97); }
+
+  .showcase__card.is-active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .showcase__frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+
+  .showcase__nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 48px;
+  }
+
+  .showcase__counter {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .showcase__dots { display: flex; gap: 6px; }
+
+  .showcase__dots button {
+    width: 20px;
+    height: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: rgba(148, 163, 184, 0.3);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .showcase__dots button:hover { background: rgba(148, 163, 184, 0.6); }
+
+  .showcase__dots button.is-active {
+    width: 40px;
+    background: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__card,
+  .showcase__dots button { transition: none; }
+}
