@@ -61,6 +61,13 @@ const PhoneIcon = () => (
   </svg>
 )
 
+const LinkedInIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="3" />
+    <path d="M7.5 10.5V17M7.5 7v.01M11.5 17v-6.5M11.5 13.5a2.75 2.75 0 0 1 5.5 0V17" />
+  </svg>
+)
+
 function Sidebar({ active }) {
   return (
     <header className="sidebar">
@@ -106,6 +113,12 @@ function Sidebar({ active }) {
             <span className="socials__label">{profile.phoneDisplay}</span>
           </a>
         </li>
+        <li>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <LinkedInIcon />
+            <span className="socials__label">LinkedIn</span>
+          </a>
+        </li>
       </ul>
     </header>
   )
@@ -131,7 +144,7 @@ function ExpItem({ logo, logoFull, name, title, subtitle, period, summary }) {
           <p className="entry__period exp__period">{period}</p>
         </div>
         <p className="exp__company">{subtitle}</p>
-        <p className="exp__summary" title={summary}>{summary}</p>
+        {summary && <p className="exp__summary" title={summary}>{summary}</p>}
       </div>
     </div>
   )
@@ -176,10 +189,11 @@ function Home() {
           </div>
         </section>
 
-        <section id="experience" data-snap className="section" aria-label="Work experience">
+        <section id="experience" data-snap className="section" aria-label="Experience and education">
           <h2 className="section__heading">Experience</h2>
+          <h3 className="exp-group__title exp-group__title--first">Experience</h3>
           <ol className="list exp-list">
-            {experiences.map((e) => (
+            {experiences.filter((e) => !e.archiveOnly).map((e) => (
               <li key={e.company}>
                 <ExpItem
                   logo={e.logo}
@@ -192,20 +206,19 @@ function Home() {
                 />
               </li>
             ))}
-            <li>
-              <ExpItem
-                logo={education.logo}
-                name={education.school}
-                title={education.degree}
-                subtitle={education.school}
-                period={education.period}
-                summary="Education"
-              />
-            </li>
           </ol>
-          <Link to="/archives" className="more-link">
+          <Link to="/archives" className="more-link more-link--exp">
             View full archive <span aria-hidden="true">→</span>
           </Link>
+
+          <h3 className="exp-group__title">Education</h3>
+          <ExpItem
+            logo={education.logo}
+            name={education.school}
+            title={education.degree}
+            subtitle={education.school}
+            period={education.period}
+          />
         </section>
 
         <section id="projects" className="section" aria-label="Recent projects">

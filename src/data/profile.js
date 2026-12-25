@@ -6,8 +6,10 @@ export const profile = {
   phone: '+6285896297283',
   phoneDisplay: '+62 858-9629-7283',
   email: 'rikimardiyanto@outlook.com',
+  linkedin: 'https://www.linkedin.com/in/riki-mardiyanto-222b67162/',
 }
 
+// `archiveOnly` = hanya tampil di halaman Archives, tidak di halaman utama
 export const experiences = [
   {
     company: 'PKIT',
@@ -46,11 +48,30 @@ export const experiences = [
       'Coordinated across teams (engineering, business, marketing and project management) to make sure the results met user needs and business goals.',
     ],
   },
+  {
+    company: 'SCAFOL',
+    logo: '/logos/scafol.webp',
+    logoFull: true,
+    role: 'UI/UX Designer',
+    period: 'Feb 2020 – Jun 2022',
+    year: '2020',
+    summary: 'Multi-platform (web, mobile, desktop) wireframes, mockups, and prototypes based on user feedback and business needs.',
+    archiveOnly: true,
+  },
+  {
+    company: 'PT. Pelabuhan Indonesia II (Persero)',
+    logo: '/logos/ipc.webp',
+    role: 'Web Designer (Internship)',
+    period: 'Aug 2017 – Sep 2017',
+    year: '2017',
+    summary: 'Redesigned the company profile website with Bootstrap and WordPress to improve its functionality, user experience, and visual appeal.',
+    archiveOnly: true,
+  },
 ]
 
 export const education = {
   school: 'UIN Raden Fatah Palembang',
-  logo: null, // mis. '/logos/uin-raden-fatah.svg'
+  logo: '/logos/uin-raden-fatah.webp',
   degree: "Bachelor's – Information Systems",
   period: '2014 – 2019',
 }

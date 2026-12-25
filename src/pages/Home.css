@@ -205,6 +205,12 @@
   }
 }
 
+/* Layar laptop pendek: rapatkan agar Experience + Education muat dalam satu layar */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .snap-page #experience { padding: 32px 0; }
+  #experience .exp-group__title:not(.exp-group__title--first) { margin-top: 28px; }
+}
+
 /* Judul section: sticky di mobile, disembunyikan secara visual di desktop (diganti nav) */
 .section__heading {
   position: sticky;
@@ -305,6 +311,20 @@ a.hl:hover { color: var(--accent); }
 
 /* ---------- Experience: logo + judul/periode + ringkasan 1 baris ---------- */
 .exp-list > li + li { margin-top: 12px; }
+
+.exp-group__title {
+  margin: 40px 0 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+/* Di mobile judul section "Experience" sudah tampil, jadi yang ini cukup di desktop */
+.exp-group__title--first { display: none; margin-top: 0; }
+
+@media (min-width: 1024px) {
+  .exp-group__title--first { display: block; }
+}
 
 .entry.exp {
   grid-template-columns: 48px minmax(0, 1fr);
@@ -413,6 +433,8 @@ a.hl:hover { color: var(--accent); }
   font-weight: 600;
   color: var(--heading);
 }
+
+.more-link--exp { align-self: flex-start; margin-top: 20px; font-size: 0.875rem; }
 
 .more-link { transition: color 0.2s; }
 .more-link:hover { color: var(--accent); }

@@ -26,7 +26,16 @@ function Archives() {
               <tr key={e.company}>
                 <td className="archives__year">{e.year}</td>
                 <td className="archives__role">{e.role}</td>
-                <td>{e.company}</td>
+                <td>
+                  <span className="archives__company">
+                    <img
+                      src={e.logo}
+                      alt=""
+                      className={`archives__logo${e.logoFull ? ' archives__logo--full' : ''}`}
+                    />
+                    {e.company}
+                  </span>
+                </td>
                 <td>{e.summary}</td>
               </tr>
             ))}

@@ -58,3 +58,18 @@
 
 .archives__year { color: var(--muted) !important; }
 .archives__role { font-weight: 600; color: var(--heading) !important; }
+
+.archives__company { display: flex; align-items: flex-start; gap: 12px; min-width: 180px; }
+
+.archives__logo {
+  flex: none;
+  margin: -5px 0; /* sejajarkan tengah logo dengan baris teks pertama */
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.archives__logo--full { padding: 0; object-fit: cover; }
