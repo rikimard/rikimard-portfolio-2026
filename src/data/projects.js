@@ -71,7 +71,8 @@ export const projects = [
     role: 'Lead UI/UX Designer',
     services: 'Gamification, Interaction Design, User Research',
     logo: '/projects/axiapp/logo.webp',
-    banner: '/projects/axiapp/banner.webp',
+    banner: '/projects/axiapp/banner-android.webp',
+    bannerCaption: 'Figure 1: Mission list, mission detail, and reward screens.',
     shots: ['/projects/axiapp/android-1.webp', '/projects/axiapp/android-2.webp', '/projects/axiapp/android-3.webp'],
     bg: 'radial-gradient(ellipse 75% 100% at 50% 100%, #ffffff 0%, #a3c7ff 50%, #5587d3 100%)', // sama dengan banner
     device: 'android',
