@@ -17,9 +17,7 @@ CostLabs.ai is designed as a single source of truth that instantly automates the
 
 ## How It Works (The Workflow)
 
-1. **Upload & Scan:** Users upload technical documents (PDF/CAD). The system uses elegant skeleton loading to give visual feedback that the AI is extracting and processing complex data, which helps build trust.
-2. **The Split-View Review:** The screen is split in two: the left side previews the original document, and the right side shows the interactive budget table. This table includes an AI Confidence Level indicator, allowing users to visually verify data without switching apps.
-3. **Frictionless Editing:** The interface supports direct manipulation. Users can click any cell in the table to do a quick manual override, then export the final result with a single click.
+Users upload technical documents (PDF/CAD). The system uses elegant skeleton loading to give visual feedback that the AI is extracting and processing complex data, which helps build trust.
 
 ## The Core Flow
 
@@ -52,7 +50,7 @@ The sprint went straight from paper to generated screens. These wireframes were 
 
 This AI-Driven Sprint approach drastically cut down design time. It proved that in early SaaS development, focusing on solving functional problems is much more valuable than manually pushing pixels. Users appreciated the clean layout that prevents eye strain and provided strong validation for CostLabs.ai's core concept.
 
-**Next Iteration:** Building an interactive Visual Audit Trail—where clicking a budget table cell will automatically highlight the relevant part on the architectural document in the left panel.
+**Next Iteration:** Building an interactive Visual Audit Trail—where clicking a budget table cell will automatically highlight the relevant part on the architectural document.
 
 ## Test of the Reach: Validating Market Demand
 
