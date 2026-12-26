@@ -103,6 +103,6 @@ export const skills = [
 // Ditampilkan di section Skills halaman utama
 export const technicalSkills = [
   'React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap',
-  'Meta API Integration', 'AI coding tools', 'Figma', 'Git', 'Supabase', 'Vercel',
+  'Meta API Integration', 'AI coding agents (Claude Code / Gemini CLI)', 'Figma', 'Git', 'Supabase', 'Vercel',
   'Shared Hosting', 'UI Design', 'UX Design', 'UX Research', 'Wireframing',
 ]
